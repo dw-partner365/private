@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>송수진 님 프라이빗 자산 로드맵 리포트 | D/W 컨설팅</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Web Fonts: Pretendard & Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: '#1E3F2B',
+            bamboo: '#3B7A57',
+            bambooLight: '#8FB399',
+            champagne: '#CDA983',
+            cream: '#FBF9F5',
+            sage: '#F2F6F3',
+            ink: '#1F2937',
+            subink: '#6B7280',
+          },
+          fontFamily: {
+            sans: ['Pretendard', '"Noto Sans KR"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    html, body {
+      overflow-x: hidden;
+      font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+      background-color: #E6EAE7;
+      color: #1F2937;
+      margin: 0;
+      padding: 0;
+      word-break: keep-all;
+      line-height: 1.55;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 430px 모바일 전용 중앙 프레임 */
+    .mobile-shell {
+      width: 100%;
+      max-width: 430px;
+      margin: 0 auto;
+      background-color: #FBF9F5;
+      min-height: 100vh;
+      position: relative;
+      padding-bottom: 84px;
+    }
+
+    /* 잠금 화면 오버레이 */
+    .lock-shell {
+      width: 100%;
+      max-width: 430px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: radial-gradient(circle at top right, #285239 0%, #1E3F2B 58%, #152D1E 100%);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .lock-shell.fade-out {
+      opacity: 0;
+      transform: scale(0.98);
+      pointer-events: none;
+    }
+
+    @media (min-width: 431px) {
+      body {
+        padding: 20px 0 36px;
+      }
+      .mobile-shell,
+      .lock-shell {
+        border-radius: 28px;
+        box-shadow: 0 24px 60px rgba(30, 63, 43, 0.2);
+        border: 1px solid rgba(30, 63, 43, 0.12);
+        overflow: clip;
+        min-height: calc(100vh - 56px);
+      }
+      .bottom-cta-bar {
+        border-bottom-left-radius: 28px;
+        border-bottom-right-radius: 28px;
+      }
+    }
+
+    /* PIN 입력 점(Dot) 및 흔들림(Shake) 애니메이션 */
+    .pin-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      border: 2px solid rgba(205, 169, 131, 0.55);
+      background-color: transparent;
+      transition: all 0.18s ease;
+    }
+
+    .pin-dot.filled {
+      background-color: #CDA983;
+      border-color: #CDA983;
+      transform: scale(1.12);
+      box-shadow: 0 0 10px rgba(205, 169, 131, 0.55);
+    }
+
+    .pin-dot.error {
+      background-color: #F87171;
+      border-color: #F87171;
+    }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      15% { transform: translateX(-8px); }
+      30% { transform: translateX(8px); }
+      45% { transform: translateX(-6px); }
+      60% { transform: translateX(6px); }
+      75% { transform: translateX(-3px); }
+      90% { transform: translateX(3px); }
+    }
+
+    .animate-shake {
+      animation: shakeX 0.42s ease-in-out;
+    }
+
+    /* 숫자 키패드 버튼 */
+    .keypad-btn {
+      height: 58px;
+      border-radius: 16px;
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(205, 169, 131, 0.22);
+      color: #FBF9F5;
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .keypad-btn:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .keypad-btn:active {
+      background-color: rgba(205, 169, 131, 0.3);
+      transform: scale(0.95);
+    }
+
+    .keypad-btn-sub {
+      font-size: 13px;
+      font-weight: 600;
+      color: #CDA983;
+      background-color: rgba(205, 169, 131, 0.08);
+    }
+
+    /* 상단 퀵 네비게이션 활성 탭 */
+    .nav-tab {
+      position: relative;
+      transition: color 0.2s ease;
+    }
+    .nav-tab.active {
+      color: #1E3F2B;
+      font-weight: 800;
+    }
+    .nav-tab.active::after {
+      content: '';
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      bottom: 0;
+      height: 2.5px;
+      background-color: #CDA983;
+      border-radius: 999px;
+    }
+
+    /* 스택 바 애니메이션 */
+    @keyframes growBar {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    .bar-animate {
+      transform-origin: left center;
+      animation: growBar 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 체크리스트 완료 상태 */
+    .check-item.completed .check-box {
+      background-color: #3B7A57;
+      border-color: #3B7A57;
+      color: #FFFFFF;
+    }
+    .check-item.completed .check-text {
+      text-decoration: line-through;
+      color: #6B7280;
+    }
+
+    /* 스크롤 오프셋 */
+    .scroll-section {
+      scroll-margin-top: 52px;
+    }
+
+    /* A4 인쇄 최적화 */
+    @page {
+      size: A4 portrait;
+      margin: 10mm;
+    }
+    @media print {
+      body {
+        background-color: #FFFFFF !important;
+        padding: 0 !important;
+      }
+      #lock-screen {
+        display: none !important;
+      }
+      #report-app {
+        display: block !important;
+        max-width: 100% !important;
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        padding-bottom: 0 !important;
+        background-color: #FFFFFF !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .avoid-break {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       [1] D/W 컨설팅 전용 프리미엄 PIN 잠금 화면 (PIN: 1120)
+  ========================================================== -->
+  <section id="lock-screen" class="lock-shell flex flex-col justify-between px-6 py-8 text-cream" aria-label="프라이빗 리포트 잠금 화면">
+    <!-- 상단 브랜드 영역 -->
+    <div class="text-center space-y-3 pt-4">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-forest/90 border border-champagne/45 flex items-center justify-center shadow-lg">
+        <svg viewBox="0 0 64 64" class="w-12 h-12" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="D/W 컨설팅 로고">
+          <path d="M44 9 C51 7, 57 11, 55 17 C49 18, 44 14, 44 9 Z" fill="#8FB399" />
+          <path d="M40 15 C44 13, 48 15, 47 19 C43 20, 40 18, 40 15 Z" fill="#3B7A57" />
+          <text x="6" y="45" font-family="Pretendard, 'Noto Sans KR', sans-serif" font-weight="800" font-size="25" fill="#FBF9F5">D</text>
+          <line x1="27" y1="48" x2="36" y2="21" stroke="#CDA983" stroke-width="3.4" stroke-linecap="round" />
+          <text x="35" y="45" font-family="Pretendard, 'Noto Sans KR', sans-serif" font-weight="800" font-size="23" fill="#FBF9F5">W</text>
+        </svg>
+      </div>
+
+      <div>
+        <div class="text-[10px] font-bold tracking-[0.2em] text-champagne uppercase">DEEP LISTENER - WEALTH MANAGER</div>
+        <div class="text-xs font-semibold text-cream/80 mt-0.5">대나무숲 김대원 · 금융아카데미 D/W 컨설팅</div>
+      </div>
+
+      <div class="pt-3 space-y-1">
+        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-forest bg-champagne px-3 py-1 rounded-full">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          PRIVATE REPORT
+        </span>
+        <h1 class="text-xl font-extrabold text-cream tracking-tight pt-1">송수진 님 전용 프라이빗 리포트</h1>
+        <p class="text-xs text-cream/75">생일 4자리를 입력해 주세요.</p>
+      </div>
+    </div>
+
+    <!-- 중앙 PIN 입력 점(Dot) & 에러 메시지 -->
+    <div class="my-6 flex flex-col items-center">
+      <div id="pin-dots" class="flex items-center justify-center gap-4 py-2" aria-label="비밀번호 4자리 입력 상태">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+      <p id="pin-error" class="min-h-[20px] mt-3 text-xs font-medium text-red-300 text-center opacity-0 transition-opacity duration-200">
+        비밀번호가 일치하지 않습니다. 생일 4자리를 확인해 주세요.
+      </p>
+    </div>
+
+    <!-- 하단 모바일 숫자 키패드 -->
+    <div class="space-y-5">
+      <div class="grid grid-cols-3 gap-3 max-w-[300px] mx-auto" role="group" aria-label="비밀번호 숫자 키패드">
+        <button type="button" class="keypad-btn" data-num="1">1</button>
+        <button type="button" class="keypad-btn" data-num="2">2</button>
+        <button type="button" class="keypad-btn" data-num="3">3</button>
+        <button type="button" class="keypad-btn" data-num="4">4</button>
+        <button type="button" class="keypad-btn" data-num="5">5</button>
+        <button type="button" class="keypad-btn" data-num="6">6</button>
+        <button type="button" class="keypad-btn" data-num="7">7</button>
+        <button type="button" class="keypad-btn" data-num="8">8</button>
+        <button type="button" class="keypad-btn" data-num="9">9</button>
+        <button type="button" id="btn-clear" class="keypad-btn keypad-btn-sub">초기화</button>
+        <button type="button" class="keypad-btn" data-num="0">0</button>
+        <button type="button" id="btn-backspace" class="keypad-btn keypad-btn-sub" aria-label="한 글자 지우기">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2M3 12l6.414 6.414a2 2 0 001.414.586H19a2 2 0 002-2V7a2 2 0 00-2-2h-8.172a2 2 0 00-1.414.586L3 12z" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="text-[11px] text-center text-cream/55 italic">
+        "금융을 이야기하기 전에, 당신의 이야기를 듣겠습니다."
+      </p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       [2] 메인 모바일 자산 로드맵 리포트 (초기 숨김)
+  ========================================================== -->
+  <div id="report-app" class="mobile-shell hidden">
+
+    <!-- 상단 포인트 라인 -->
+    <div class="h-1.5 w-full bg-gradient-to-r from-forest via-bamboo to-champagne"></div>
+
+    <!-- 상단 고정(Sticky) 5개 퀵 네비게이션 탭 -->
+    <nav class="no-print sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-forest/12 shadow-sm" aria-label="리포트 섹션 이동">
+      <div class="grid grid-cols-5 text-center">
+        <a href="#sec-summary" data-target="sec-summary" class="nav-tab active py-3 text-[11px] font-semibold text-subink">요약</a>
+        <a href="#sec-portfolio" data-target="sec-portfolio" class="nav-tab py-3 text-[11px] font-semibold text-subink">포트폴리오</a>
+        <a href="#sec-roadmap" data-target="sec-roadmap" class="nav-tab py-3 text-[11px] font-semibold text-subink">로드맵</a>
+        <a href="#sec-isa" data-target="sec-isa" class="nav-tab py-3 text-[11px] font-semibold text-subink">ISA확장</a>
+        <a href="#sec-checklist" data-target="sec-checklist" class="nav-tab py-3 text-[11px] font-semibold text-subink">체크리스트</a>
+      </div>
+    </nav>
+
+    <!-- =========================================================
+         상단 헤더 & 핵심 결론 배너 (#sec-summary)
+    ========================================================== -->
+    <header id="sec-summary" class="scroll-section px-4 pt-5 pb-5 bg-cream">
+      <!-- 브랜드 바 + 다시 잠그기 버튼 -->
+      <div class="flex items-center justify-between gap-2 pb-3.5 border-b border-forest/15">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <!-- D/W + 대나무 잎 SVG 로고 -->
+          <div class="w-11 h-11 rounded-xl bg-forest border border-champagne/40 flex items-center justify-center shrink-0 shadow-sm">
+            <svg viewBox="0 0 64 64" class="w-9 h-9" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="D/W 컨설팅 로고">
+              <path d="M44 9 C51 7, 57 11, 55 17 C49 18, 44 14, 44 9 Z" fill="#8FB399" />
+              <path d="M40 15 C44 13, 48 15, 47 19 C43 20, 40 18, 40 15 Z" fill="#3B7A57" />
+              <text x="6" y="45" font-family="Pretendard, 'Noto Sans KR', sans-serif" font-weight="800" font-size="25" fill="#FBF9F5">D</text>
+              <line x1="27" y1="48" x2="36" y2="21" stroke="#CDA983" stroke-width="3.4" stroke-linecap="round" />
+              <text x="35" y="45" font-family="Pretendard, 'Noto Sans KR', sans-serif" font-weight="800" font-size="23" fill="#FBF9F5">W</text>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="text-[10px] font-bold tracking-wider text-bamboo uppercase truncate">DEEP LISTENER - WEALTH MANAGER</div>
+            <div class="text-xs font-extrabold text-forest leading-tight">대나무숲 김대원 · 금융아카데미 D/W 컨설팅</div>
+          </div>
+        </div>
+
+        <!-- 다시 잠그기 작은 아이콘 버튼 -->
+        <div class="flex flex-col items-end shrink-0 gap-1">
+          <button
+            type="button"
+            id="btn-relock"
+            class="no-print inline-flex items-center gap-1 text-[10px] font-bold text-forest bg-sage hover:bg-bamboo/15 px-2.5 py-1 rounded-full border border-forest/15 transition-colors cursor-pointer"
+            title="다시 잠그기"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3 text-bamboo" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+            <span>잠그기</span>
+          </button>
+          <span class="text-[10px] text-subink">담당: 김대원 팀장</span>
+        </div>
+      </div>
+
+      <!-- 슬로건 -->
+      <p class="text-[11px] text-subink italic mt-2.5">
+        "금융을 이야기하기 전에, 당신의 이야기를 듣겠습니다."
+      </p>
+
+      <!-- 메인 타이틀 -->
+      <h1 class="text-[19px] font-extrabold text-forest tracking-tight leading-snug mt-2">
+        송수진 님 맞춤 저축 포트폴리오 &amp;<br />생애주기 자산 로드맵
+      </h1>
+
+      <!-- 한 줄 핵심 결론 배너 -->
+      <div class="mt-4 bg-forest text-cream rounded-2xl p-4 border-l-4 border-champagne shadow-sm">
+        <div class="flex items-center gap-1.5 text-[10px] font-bold tracking-widest text-champagne uppercase mb-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-champagne inline-block"></span>
+          EXECUTIVE SUMMARY
+        </div>
+        <p class="text-[13px] leading-relaxed text-cream/95">
+          월 84만 원 4축 포트폴리오로 중기 목돈과 장기 달러·연금 자산을 동시에 구축하고,
+          향후 <strong class="text-champagne font-bold">청년형 ISA 월배당</strong>으로 돈이 돈을 굴리는 선순환 구조를 설계합니다.
+        </p>
+      </div>
+
+      <!-- 2x2 KPI 카드 -->
+      <div class="grid grid-cols-2 gap-2.5 mt-3.5">
+        <!-- KPI 1 -->
+        <div class="bg-white rounded-xl p-3 border border-forest/10 shadow-sm">
+          <div class="text-[11px] font-semibold text-subink">현재 순자산</div>
+          <div class="text-[17px] font-extrabold text-forest mt-0.5 tabular-nums">8,997만 원</div>
+          <div class="text-[10px] text-subink mt-0.5 leading-tight">전세금 5,500만 + 금융자산 3,497만</div>
+        </div>
+        <!-- KPI 2 -->
+        <div class="bg-white rounded-xl p-3 border border-forest/10 shadow-sm">
+          <div class="text-[11px] font-semibold text-subink">월 총 저축·투자</div>
+          <div class="text-[17px] font-extrabold text-bamboo mt-0.5 tabular-nums">84만 원</div>
+          <div class="text-[10px] text-subink mt-0.5 leading-tight">근로소득 310만 원 대비 <span class="font-bold text-forest">27.1%</span></div>
+        </div>
+        <!-- KPI 3 -->
+        <div class="bg-white rounded-xl p-3 border border-forest/10 shadow-sm">
+          <div class="text-[11px] font-semibold text-subink">2029년 예상 순자산</div>
+          <div class="text-[16px] font-extrabold text-forest mt-0.5 tabular-nums">약 1억 3,000만+</div>
+          <div class="text-[10px] text-subink mt-0.5 leading-tight">도약계좌 만기 시점</div>
+        </div>
+        <!-- KPI 4 -->
+        <div class="bg-sage rounded-xl p-3 border border-champagne/80 shadow-sm">
+          <div class="text-[11px] font-semibold text-forest">은퇴 목표 현금흐름</div>
+          <div class="text-[17px] font-extrabold text-forest mt-0.5 tabular-nums">월 250만 원</div>
+          <div class="text-[10px] text-bamboo font-medium mt-0.5 leading-tight">국민+개인+퇴직 3층 구조</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 메인 콘텐츠 -->
+    <main class="px-4 py-4 space-y-7">
+
+      <!-- =========================================================
+           SECTION 01. 월납형 저축 포트폴리오 (월 84만 원)
+      ========================================================== -->
+      <section id="sec-portfolio" class="scroll-section space-y-3.5">
+        <div class="flex items-center justify-between border-b-2 border-forest pb-2">
+          <div>
+            <span class="text-[10px] font-extrabold tracking-wider text-champagne bg-forest px-2 py-0.5 rounded">SECTION 01</span>
+            <h2 class="text-base font-extrabold text-forest mt-1">월납형 저축 포트폴리오 (월 84만 원)</h2>
+          </div>
+          <span class="text-[11px] font-semibold text-subink">비상금 월 적립 제외</span>
+        </div>
+
+        <!-- 4구간 수평 스택 비중 바 -->
+        <div class="bg-white rounded-2xl p-4 border border-forest/10 shadow-sm space-y-3 avoid-break">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-forest">변경 후 4축 저축·투자 비중</span>
+            <span class="text-[11px] font-bold text-bamboo tabular-nums">총 84만 원 = 100%</span>
+          </div>
+
+          <div class="w-full h-7 rounded-lg overflow-hidden flex shadow-inner bar-animate tabular-nums">
+            <div style="width: 47.6%;" class="bg-bamboo flex items-center justify-center text-[10px] font-bold text-white" title="중기 목돈(청년도약계좌) 40만 원 (47.6%)">47.6%</div>
+            <div style="width: 26.2%;" class="bg-champagne flex items-center justify-center text-[10px] font-extrabold text-forest" title="장기 달러(메트라이프 달러종신) 22만 원 (26.2%)">26.2%</div>
+            <div style="width: 23.8%;" class="bg-forest flex items-center justify-center text-[10px] font-bold text-white" title="장기 투자·노후(변액연금) 20만 원 (23.8%)">23.8%</div>
+            <div style="width: 2.4%;" class="bg-bambooLight flex items-center justify-center" title="주거 유지(주택청약) 2만 원 (2.4%)"></div>
+          </div>
+
+          <!-- 2x2 범례 -->
+          <div class="grid grid-cols-2 gap-2 text-[11px] pt-0.5 tabular-nums">
+            <div class="flex items-center justify-between bg-sage/60 px-2.5 py-1.5 rounded-lg">
+              <span class="flex items-center gap-1.5 font-semibold text-ink">
+                <span class="w-2.5 h-2.5 rounded-sm bg-bamboo shrink-0"></span>중기(도약)
+              </span>
+              <span class="font-bold text-bamboo">40만 (47.6%)</span>
+            </div>
+            <div class="flex items-center justify-between bg-sage/60 px-2.5 py-1.5 rounded-lg">
+              <span class="flex items-center gap-1.5 font-semibold text-ink">
+                <span class="w-2.5 h-2.5 rounded-sm bg-champagne shrink-0"></span>달러종신
+              </span>
+              <span class="font-bold text-amber-800">22만 (26.2%)</span>
+            </div>
+            <div class="flex items-center justify-between bg-sage/60 px-2.5 py-1.5 rounded-lg">
+              <span class="flex items-center gap-1.5 font-semibold text-ink">
+                <span class="w-2.5 h-2.5 rounded-sm bg-forest shrink-0"></span>변액연금
+              </span>
+              <span class="font-bold text-forest">20만 (23.8%)</span>
+            </div>
+            <div class="flex items-center justify-between bg-sage/60 px-2.5 py-1.5 rounded-lg">
+              <span class="flex items-center gap-1.5 font-semibold text-ink">
+                <span class="w-2.5 h-2.5 rounded-sm bg-bambooLight shrink-0"></span>주거(청약)
+              </span>
+              <span class="font-bold text-ink">2만 (2.4%)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 기존(월 80만) vs 변경(월 84만) 비교 카드 -->
+        <div class="bg-white rounded-2xl p-4 border border-forest/10 shadow-sm space-y-2.5 avoid-break">
+          <div class="flex items-center justify-between text-xs pb-2 border-b border-forest/10">
+            <span class="font-extrabold text-forest">기존(월 80만) vs 변경(월 84만) 비교</span>
+            <span class="text-[11px] font-bold text-bamboo tabular-nums">+4만 원 확대</span>
+          </div>
+
+          <div class="space-y-2 text-xs tabular-nums">
+            <div class="flex items-center justify-between bg-cream px-3 py-2 rounded-xl border border-forest/5">
+              <div>
+                <div class="font-bold text-forest">청년도약계좌 <span class="text-[10px] text-subink font-normal">(중기 목돈)</span></div>
+                <div class="text-[11px] text-subink">70만 원 → <strong class="text-forest">40만 원</strong></div>
+              </div>
+              <span class="text-[11px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded">-30만</span>
+            </div>
+
+            <div class="flex items-center justify-between bg-amber-50/50 px-3 py-2 rounded-xl border border-champagne/40">
+              <div>
+                <div class="font-bold text-forest">메트라이프 달러종신 <span class="text-[10px] text-amber-800 font-semibold">(7년납 · 신규)</span></div>
+                <div class="text-[11px] text-subink">0원 → <strong class="text-forest">22만 원</strong></div>
+              </div>
+              <span class="text-[11px] font-bold text-amber-800 bg-amber-100/70 px-2 py-0.5 rounded">+22만</span>
+            </div>
+
+            <div class="flex items-center justify-between bg-sage/60 px-3 py-2 rounded-xl border border-bamboo/20">
+              <div>
+                <div class="font-bold text-forest">변액연금 <span class="text-[10px] text-bamboo font-semibold">(글로벌 지수 · 신규)</span></div>
+                <div class="text-[11px] text-subink">0원 → <strong class="text-forest">20만 원</strong></div>
+              </div>
+              <span class="text-[11px] font-bold text-bamboo bg-white px-2 py-0.5 rounded">+20만</span>
+            </div>
+
+            <div class="flex items-center justify-between bg-cream px-3 py-2 rounded-xl border border-forest/5">
+              <div>
+                <div class="font-bold text-forest">주택청약종합저축 <span class="text-[10px] text-subink font-normal">(주거 유지)</span></div>
+                <div class="text-[11px] text-subink">10만 원 → <strong class="text-forest">2만 원</strong></div>
+              </div>
+              <span class="text-[11px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded">-8만</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 비상금 전략 안내 카드 -->
+        <div class="bg-sage rounded-2xl p-4 border border-bamboo/25 space-y-1.5 avoid-break">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-extrabold text-forest">비상금 전략 안내 (월 별도 적립 제외)</h3>
+            <span class="text-[10px] font-bold text-forest bg-white px-2 py-0.5 rounded-full border border-forest/10">일시 예치</span>
+          </div>
+          <p class="text-xs text-ink leading-relaxed">
+            월 적립 대신 내년 1~2월 수령 예정인 상여금(근속·연차수당 약 200만 원+)을 CMA에 일시 예치하여 1차 유동성을 확보합니다.
+            기존 주식(약 587만 원)은 추가 매수 없이 2차 예비 자금으로 유지합니다.
+          </p>
+        </div>
+
+        <!-- 메트라이프 달러종신(월 22만 원, 7년납) 핵심 브리핑 카드 -->
+        <div class="rounded-2xl overflow-hidden border border-forest/20 shadow-sm avoid-break">
+          <div class="bg-forest px-4 py-3 text-cream">
+            <div class="flex items-center gap-1.5 text-[10px] font-bold tracking-wider text-champagne">
+              <span class="w-1.5 h-1.5 rounded-full bg-champagne inline-block"></span>
+              METLIFE DOLLAR WHOLE LIFE · 핵심 브리핑
+            </div>
+            <h3 class="text-sm font-extrabold mt-0.5">메트라이프 달러종신 (월 22만 원 · 7년납)</h3>
+          </div>
+
+          <div class="bg-white p-4 space-y-3">
+            <!-- 2x2 핵심 지표 -->
+            <div class="grid grid-cols-2 gap-2 tabular-nums">
+              <div class="bg-sage rounded-xl p-2.5 border border-forest/10">
+                <div class="text-[10px] text-subink font-medium">미국 공시이율</div>
+                <div class="text-base font-extrabold text-forest mt-0.5">4.5%</div>
+                <div class="text-[10px] text-subink">현재 기준 (변동 가능)</div>
+              </div>
+              <div class="bg-sage rounded-xl p-2.5 border border-forest/10">
+                <div class="text-[10px] text-subink font-medium">환전 수수료</div>
+                <div class="text-base font-extrabold text-forest mt-0.5">$1당 2원</div>
+                <div class="text-[10px] text-subink">환전 소요 2~3일</div>
+              </div>
+              <div class="bg-cream rounded-xl p-2.5 border border-champagne/50">
+                <div class="text-[10px] text-subink font-medium">원화고정납입 (+10%)</div>
+                <div class="text-xs font-extrabold text-amber-800 mt-1">환율 변동 방어</div>
+                <div class="text-[10px] text-subink">매월 원화 지출 고정</div>
+              </div>
+              <div class="bg-cream rounded-xl p-2.5 border border-forest/10">
+                <div class="text-[10px] text-subink font-medium">중도인출 (전환 후)</div>
+                <div class="text-base font-extrabold text-bamboo mt-0.5">연 12회</div>
+                <div class="text-[10px] text-subink">자유로운 달러 유동성</div>
+              </div>
+            </div>
+
+            <!-- 원화고정납입(+10%) 환율 방어 구조 -->
+            <div class="grid grid-cols-2 gap-2 text-[11px]">
+              <div class="bg-sage/80 p-2.5 rounded-xl border border-bamboo/20">
+                <div class="font-bold text-bamboo">환율 하락 시 ▼</div>
+                <p class="text-subink mt-0.5 leading-snug">남는 원화로 달러 추가 매입 (저가 매수 효과)</p>
+              </div>
+              <div class="bg-amber-50/70 p-2.5 rounded-xl border border-champagne/40">
+                <div class="font-bold text-amber-800">환율 상승 시 ▲</div>
+                <p class="text-subink mt-0.5 leading-snug">기존 추가 매입분으로 대체 (매월 원화 고정)</p>
+              </div>
+            </div>
+
+            <!-- 10년 차 저축 전환 혜택 -->
+            <div class="bg-cream rounded-xl p-3 border border-forest/10 space-y-1 text-[11.5px]">
+              <div class="font-extrabold text-forest mb-1">10년 차 저축 전환 혜택</div>
+              <p class="text-ink">• <strong class="text-forest">피보험자 변경:</strong> 직계가족으로 피보험자 변경이 가능합니다.</p>
+              <p class="text-ink">• <strong class="text-forest">추가납입 한도:</strong> 전환 기준액과 동일한 금액의 추가납입 한도가 부여됩니다.</p>
+              <p class="text-ink">• <strong class="text-forest">중도인출 활용:</strong> 연 12회 중도인출을 통해 필요한 시점에 자금을 활용할 수 있습니다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SECTION 02. 생애주기 자산 로드맵 (5단계 세로 타임라인)
+      ========================================================== -->
+      <section id="sec-roadmap" class="scroll-section space-y-3.5">
+        <div class="flex items-center justify-between border-b-2 border-forest pb-2">
+          <div>
+            <span class="text-[10px] font-extrabold tracking-wider text-champagne bg-forest px-2 py-0.5 rounded">SECTION 02</span>
+            <h2 class="text-base font-extrabold text-forest mt-1">생애주기 자산 로드맵</h2>
+          </div>
+          <span class="text-[11px] font-semibold text-subink">5단계 타임라인</span>
+        </div>
+
+        <div class="relative pl-6 space-y-3">
+          <!-- 수직 연결선 -->
+          <div class="absolute left-[9px] top-3 bottom-3 w-0.5 bg-gradient-to-b from-bamboo via-bambooLight to-champagne"></div>
+
+          <!-- 1단계 -->
+          <div class="relative bg-white rounded-2xl p-3.5 border border-forest/10 shadow-sm avoid-break">
+            <div class="absolute -left-[22px] top-4 w-4 h-4 rounded-full bg-bamboo border-[3px] border-cream shadow"></div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-[10px] font-extrabold text-champagne bg-forest px-2 py-0.5 rounded">1단계 · 시스템 구축</span>
+              <span class="text-[10.5px] font-semibold text-bamboo tabular-nums">즉시 ~ 2027 상반기</span>
+            </div>
+            <p class="text-xs text-ink leading-relaxed">
+              3개 통장 쪼개기를 완료하고 도약(40만)·청약(2만) 감액 및 달러종신(22만)·변액연금(20만)을 개시합니다. 연초 상여금 200만 원+를 CMA에 예치하고 신용점수 관리를 시작합니다.
+            </p>
+          </div>
+
+          <!-- 2단계 -->
+          <div class="relative bg-white rounded-2xl p-3.5 border border-forest/10 shadow-sm avoid-break">
+            <div class="absolute -left-[22px] top-4 w-4 h-4 rounded-full bg-bamboo border-[3px] border-cream shadow"></div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-[10px] font-extrabold text-champagne bg-forest px-2 py-0.5 rounded">2단계 · 도약계좌 만기</span>
+              <span class="text-[10.5px] font-semibold text-bamboo tabular-nums">2029년</span>
+            </div>
+            <p class="text-xs text-ink leading-relaxed">
+              잔여 35회차를 완료하고 만기 예상 수령액(약 3,800만 원 가정 시)을 확보해 순자산 약 1억 3,000만 원+를 돌파합니다. 청년형 ISA 계좌를 개설하고 만기 자금을 재배치합니다.
+            </p>
+          </div>
+
+          <!-- 3단계 -->
+          <div class="relative bg-white rounded-2xl p-3.5 border border-forest/10 shadow-sm avoid-break">
+            <div class="absolute -left-[22px] top-4 w-4 h-4 rounded-full bg-bamboo border-[3px] border-cream shadow"></div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-[10px] font-extrabold text-champagne bg-forest px-2 py-0.5 rounded">3단계 · 달러종신 납입 완료</span>
+              <span class="text-[10.5px] font-semibold text-bamboo tabular-nums">2033년 (7년 차)</span>
+            </div>
+            <p class="text-xs text-ink leading-relaxed">
+              7년납 종료로 매월 22만 원의 현금흐름이 해방됩니다. 확보된 여력은 ISA 월배당 랩어카운트 또는 연금 추가납입으로 재투자합니다.
+            </p>
+          </div>
+
+          <!-- 4단계 -->
+          <div class="relative bg-white rounded-2xl p-3.5 border border-forest/10 shadow-sm avoid-break">
+            <div class="absolute -left-[22px] top-4 w-4 h-4 rounded-full bg-bamboo border-[3px] border-cream shadow"></div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-[10px] font-extrabold text-champagne bg-forest px-2 py-0.5 rounded">4단계 · 저축전환 &amp; 자산 확장</span>
+              <span class="text-[10.5px] font-semibold text-bamboo tabular-nums">2036년 (10년 차)</span>
+            </div>
+            <p class="text-xs text-ink leading-relaxed">
+              달러종신 10년 차 저축전환을 검토하고, ISA 월배당(목표 연 5~8%) 재투자 복리 가속화 및 주거용 수익형 부동산 결합을 검토합니다.
+            </p>
+          </div>
+
+          <!-- 5단계 -->
+          <div class="relative bg-sage rounded-2xl p-3.5 border border-champagne/80 shadow-sm avoid-break">
+            <div class="absolute -left-[22px] top-4 w-4 h-4 rounded-full bg-champagne border-[3px] border-cream shadow"></div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-[10px] font-extrabold text-cream bg-forest px-2 py-0.5 rounded">5단계 · 은퇴기 현금흐름</span>
+              <span class="text-[10.5px] font-bold text-forest tabular-nums">60~65세+</span>
+            </div>
+            <p class="text-xs text-ink leading-relaxed">
+              국민연금(월 100만+) + 개인연금·변액(월 100만) + 퇴직연금/배당·달러(월 50만)를 결합하여 월 250만 원 평생 현금흐름을 구축합니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SECTION 03. 추후 확장 전략(청년형 ISA 월배당 랩) & 장기 자산 전망 (#sec-isa)
+      ========================================================== -->
+      <section id="sec-isa" class="scroll-section space-y-4">
+        <div class="flex items-center justify-between border-b-2 border-forest pb-2">
+          <div>
+            <span class="text-[10px] font-extrabold tracking-wider text-champagne bg-forest px-2 py-0.5 rounded">SECTION 03</span>
+            <h2 class="text-base font-extrabold text-forest mt-1">ISA 월배당 확장 &amp; 장기 자산 전망</h2>
+          </div>
+        </div>
+
+        <!-- 유안타증권 청년형 ISA + 월배당 랩어카운트 3단계 선순환 다이어그램 -->
+        <div class="rounded-2xl overflow-hidden border-2 border-bamboo/40 shadow-sm avoid-break">
+          <div class="bg-gradient-to-r from-forest to-bamboo px-4 py-3 text-cream">
+            <div class="flex items-center gap-1.5 text-[10px] font-bold tracking-wider text-champagne">
+              <span class="w-1.5 h-1.5 rounded-full bg-champagne inline-block"></span>
+              YUANTA SECURITIES · FUTURE EXPANSION
+            </div>
+            <h3 class="text-sm font-extrabold mt-0.5">유안타증권 청년형 ISA + 월배당 랩어카운트</h3>
+          </div>
+
+          <div class="bg-white p-4 space-y-3">
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+              <span class="font-bold text-forest bg-sage px-2.5 py-1 rounded-full border border-forest/10">요건 충족 시 절세 혜택</span>
+              <span class="font-bold text-amber-900 bg-amber-50 px-2.5 py-1 rounded-full border border-champagne/50 tabular-nums">목표 연 5~8% (목표치)</span>
+            </div>
+
+            <!-- 3단계 선순환 다이어그램 -->
+            <div class="space-y-1.5">
+              <div class="bg-cream rounded-xl p-3 border border-forest/15 flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-full bg-forest text-champagne text-xs font-extrabold flex items-center justify-center shrink-0">1</span>
+                <div>
+                  <div class="text-xs font-extrabold text-forest">만기 목돈 투입</div>
+                  <div class="text-[11px] text-subink">도약계좌 만기 자금 및 여유 상여금 투입</div>
+                </div>
+              </div>
+
+              <div class="flex justify-center text-bamboo">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                </svg>
+              </div>
+
+              <div class="bg-sage rounded-xl p-3 border border-bamboo/25 flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-full bg-bamboo text-white text-xs font-extrabold flex items-center justify-center shrink-0">2</span>
+                <div>
+                  <div class="text-xs font-extrabold text-forest">매월 배당금 수령</div>
+                  <div class="text-[11px] text-subink">월배당 랩어카운트 운용을 통한 월 현금흐름 생성</div>
+                </div>
+              </div>
+
+              <div class="flex justify-center text-champagne">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                </svg>
+              </div>
+
+              <div class="bg-amber-50/70 rounded-xl p-3 border border-champagne/60 flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-full bg-champagne text-forest text-xs font-extrabold flex items-center justify-center shrink-0">3</span>
+                <div>
+                  <div class="text-xs font-extrabold text-forest">배당금 자동 재투자</div>
+                  <div class="text-[11px] text-ink">수령한 배당금을 다시 저축·재투자하는 선순환 구조</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 시뮬레이션 예시 카드 -->
+            <div class="bg-forest/5 rounded-xl p-3.5 border border-forest/15 space-y-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-extrabold text-forest">월배당 시뮬레이션 예시</span>
+                <span class="text-[10px] font-semibold text-subink">세전 · 보수 차감 전 가정</span>
+              </div>
+              <p class="text-xs text-ink leading-relaxed tabular-nums">
+                <strong class="text-forest">3,000만 원</strong> 투입 가정 시, 연 <strong class="text-bamboo">5~8%</strong> 기준
+                <strong class="text-forest">월 예상 배당 약 12.5만~20만 원</strong> 수준의 현금흐름이 발생하여 추가 저축 재원으로 활용됩니다.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 변액연금(월 20만 원) 15년 납입 시 수익률별 예상 적립금 범위표 -->
+        <div class="bg-white rounded-2xl p-4 border border-forest/10 shadow-sm space-y-2.5 avoid-break">
+          <div>
+            <h3 class="text-xs font-extrabold text-forest">변액연금(월 20만 원) 15년 납입 예상 적립금 범위</h3>
+            <p class="text-[10.5px] text-subink mt-0.5">총 납입 원금 3,600만 원 기준 · 세전 및 사업비 반영 전 가정 시 예시입니다.</p>
+          </div>
+          <div class="grid grid-cols-3 divide-x divide-forest/10 text-center rounded-xl border border-forest/10 overflow-hidden tabular-nums">
+            <div class="py-3 bg-white">
+              <div class="text-[10.5px] text-subink">연 6.0% 가정 시</div>
+              <div class="text-sm font-bold text-ink mt-1">약 5,816만</div>
+            </div>
+            <div class="py-3 bg-sage">
+              <div class="text-[10.5px] font-bold text-bamboo">연 8.0% (대표값)</div>
+              <div class="text-sm font-extrabold text-forest mt-1">약 6,921만</div>
+            </div>
+            <div class="py-3 bg-white">
+              <div class="text-[10.5px] text-subink">연 10.0% 가정 시</div>
+              <div class="text-sm font-bold text-ink mt-1">약 8,289만</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 단계별 예상 순자산 누적 흐름 SVG 차트 -->
+        <div class="bg-white rounded-2xl p-4 border border-forest/10 shadow-sm space-y-2 avoid-break">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-extrabold text-forest">단계별 예상 순자산 누적 흐름 (가정 시)</h3>
+            <span class="text-[10px] text-subink">단위: 억 원</span>
+          </div>
+
+          <svg viewBox="0 0 360 185" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="단계별 예상 순자산 누적 흐름 차트">
+            <defs>
+              <linearGradient id="areaGradLocked" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#3B7A57" stop-opacity="0.28" />
+                <stop offset="100%" stop-color="#3B7A57" stop-opacity="0.02" />
+              </linearGradient>
+            </defs>
+
+            <!-- 가로 눈금선 -->
+            <line x1="36" y1="148" x2="344" y2="148" stroke="#9CA3AF" stroke-width="1" />
+            <line x1="36" y1="100" x2="344" y2="100" stroke="#E5E7EB" stroke-width="1" stroke-dasharray="3,3" />
+            <line x1="36" y1="52"  x2="344" y2="52"  stroke="#E5E7EB" stroke-width="1" stroke-dasharray="3,3" />
+            <line x1="36" y1="28"  x2="344" y2="28"  stroke="#E5E7EB" stroke-width="1" stroke-dasharray="3,3" />
+
+            <!-- Y축 라벨 -->
+            <text x="30" y="151" text-anchor="end" font-size="9" fill="#6B7280">0</text>
+            <text x="30" y="103" text-anchor="end" font-size="9" fill="#6B7280">1억</text>
+            <text x="30" y="55"  text-anchor="end" font-size="9" fill="#6B7280">2억</text>
+            <text x="30" y="31"  text-anchor="end" font-size="9" fill="#6B7280">2.5억</text>
+
+            <!-- 막대 (1억 = 48px) -->
+            <rect x="54" y="104.8" width="24" height="43.2" rx="4" fill="#8FB399" opacity="0.45" />
+            <rect x="136" y="85.6" width="24" height="62.4" rx="4" fill="#3B7A57" opacity="0.55" />
+            <rect x="218" y="59.2" width="24" height="88.8" rx="4" fill="#1E3F2B" opacity="0.68" />
+            <rect x="300" y="35.2" width="24" height="112.8" rx="4" fill="#1E3F2B" opacity="0.88" />
+
+            <!-- 영역 채우기 -->
+            <path d="M66 104.8 L148 85.6 L230 59.2 L312 35.2 L312 148 L66 148 Z" fill="url(#areaGradLocked)" />
+
+            <!-- 성장 곡선 -->
+            <path d="M66 104.8 L148 85.6 L230 59.2 L312 35.2" fill="none" stroke="#1E3F2B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+
+            <!-- 노드 & 라벨 -->
+            <circle cx="66" cy="104.8" r="4.5" fill="#FBF9F5" stroke="#1E3F2B" stroke-width="2.5" />
+            <text x="66" y="95" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3F2B">0.90억</text>
+
+            <circle cx="148" cy="85.6" r="4.5" fill="#FBF9F5" stroke="#3B7A57" stroke-width="2.5" />
+            <text x="148" y="76" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3B7A57">1.30억+</text>
+
+            <circle cx="230" cy="59.2" r="4.5" fill="#FBF9F5" stroke="#1E3F2B" stroke-width="2.5" />
+            <text x="230" y="49" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3F2B">1.85억</text>
+
+            <circle cx="312" cy="35.2" r="5" fill="#CDA983" stroke="#1E3F2B" stroke-width="2.5" />
+            <text x="312" y="25" text-anchor="middle" font-size="10" font-weight="800" fill="#1E3F2B">2.35억+</text>
+
+            <!-- X축 라벨 -->
+            <text x="66" y="166" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1F2937">현재</text>
+            <text x="148" y="166" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1F2937">2029년</text>
+            <text x="148" y="178" text-anchor="middle" font-size="8.5" fill="#6B7280">(도약만기)</text>
+            <text x="230" y="166" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1F2937">2033년</text>
+            <text x="230" y="178" text-anchor="middle" font-size="8.5" fill="#6B7280">(달러납완료)</text>
+            <text x="312" y="166" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1F2937">2036년</text>
+            <text x="312" y="178" text-anchor="middle" font-size="8.5" fill="#6B7280">(저축전환)</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SECTION 04. 실행 체크리스트 & 유의 사항 (#sec-checklist)
+      ========================================================== -->
+      <section id="sec-checklist" class="scroll-section space-y-4">
+        <div class="flex items-center justify-between border-b-2 border-forest pb-2">
+          <div>
+            <span class="text-[10px] font-extrabold tracking-wider text-champagne bg-forest px-2 py-0.5 rounded">SECTION 04</span>
+            <h2 class="text-base font-extrabold text-forest mt-1">실행 체크리스트 &amp; 유의 사항</h2>
+          </div>
+          <span id="progress-badge" class="text-xs font-extrabold text-bamboo bg-sage px-2.5 py-1 rounded-full tabular-nums">0 / 5 완료 (0%)</span>
+        </div>
+
+        <!-- 인터랙티브 체크리스트 -->
+        <div class="bg-white rounded-2xl p-4 border border-forest/10 shadow-sm space-y-3 avoid-break">
+          <div class="w-full h-2.5 bg-sage rounded-full overflow-hidden">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-bamboo to-forest rounded-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+
+          <div class="space-y-2.5">
+            <button type="button" data-id="chk-1" class="check-item w-full text-left flex items-start gap-3 p-3 rounded-xl bg-cream border border-forest/10 active:scale-[0.99] transition-all cursor-pointer">
+              <span class="check-box w-5 h-5 rounded-md border-2 border-bamboo flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold transition-colors"></span>
+              <span class="check-text text-xs text-ink leading-relaxed">급여·지출·저축 CMA 3개 통장 쪼개기 세팅</span>
+            </button>
+
+            <button type="button" data-id="chk-2" class="check-item w-full text-left flex items-start gap-3 p-3 rounded-xl bg-cream border border-forest/10 active:scale-[0.99] transition-all cursor-pointer">
+              <span class="check-box w-5 h-5 rounded-md border-2 border-bamboo flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold transition-colors"></span>
+              <span class="check-text text-xs text-ink leading-relaxed">주택청약(2만)·청년도약계좌(40만) 자동이체 금액 변경</span>
+            </button>
+
+            <button type="button" data-id="chk-3" class="check-item w-full text-left flex items-start gap-3 p-3 rounded-xl bg-cream border border-forest/10 active:scale-[0.99] transition-all cursor-pointer">
+              <span class="check-box w-5 h-5 rounded-md border-2 border-bamboo flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold transition-colors"></span>
+              <span class="check-text text-xs text-ink leading-relaxed">메트라이프 달러종신(22만) &amp; 변액연금(20만) 청약 및 자동이체 등록</span>
+            </button>
+
+            <button type="button" data-id="chk-4" class="check-item w-full text-left flex items-start gap-3 p-3 rounded-xl bg-cream border border-forest/10 active:scale-[0.99] transition-all cursor-pointer">
+              <span class="check-box w-5 h-5 rounded-md border-2 border-bamboo flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold transition-colors"></span>
+              <span class="check-text text-xs text-ink leading-relaxed">내년 1~2월 상여금(근속·연차수당) 입금 시 전액 CMA 예치</span>
+            </button>
+
+            <button type="button" data-id="chk-5" class="check-item w-full text-left flex items-start gap-3 p-3 rounded-xl bg-cream border border-forest/10 active:scale-[0.99] transition-all cursor-pointer">
+              <span class="check-box w-5 h-5 rounded-md border-2 border-bamboo flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold transition-colors"></span>
+              <span class="check-text text-xs text-ink leading-relaxed">신용점수 상향 관리(체크카드 병행) 및 추후 유안타증권 청년형 ISA 개설 준비</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 상품별 유의 사항 및 필수 법적 고지 -->
+        <div class="bg-sage rounded-2xl p-4 border border-forest/15 text-[11px] text-subink space-y-2 leading-relaxed avoid-break">
+          <div class="font-extrabold text-forest text-xs">상품별 유의 사항 및 필수 고지</div>
+          <p>• <strong class="text-ink">변액보험(변액연금):</strong> 운용 실적에 따라 원금 손실이 발생할 수 있으며, 계약 체결 시 사업비 및 운용 보수가 차감됩니다.</p>
+          <p>• <strong class="text-ink">메트라이프 달러종신:</strong> 공시이율(현재 4.5% 기준) 및 환율 변동에 따라 실제 인출 가능 금액과 원화 환산 수령액이 달라질 수 있으며, 보장성 보험 특성상 중도해지 시 원금 손실이 발생할 수 있습니다.</p>
+          <p>• <strong class="text-ink">랩어카운트 및 청년형 ISA:</strong> 투자일임 상품으로 운용 결과에 따른 원금 손실 가능성이 있으며, 일임 수수료 등 제반 비용이 발생합니다. 세제 혜택(비과세 등)은 관련 법령 및 요건 충족 시에 한해 적용됩니다.</p>
+          <p class="font-semibold text-ink pt-1.5 border-t border-forest/10">
+            • 본 자료는 상담 내용을 바탕으로 작성한 참고자료이며, 특정 수익이나 목표 달성을 보장하지 않습니다. 실제 금융상품 가입 전 상품설명서와 약관을 반드시 확인하시기 바랍니다.
+          </p>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           김대원 팀장 바로 연결하기 섹션
+      ========================================================== -->
+      <section id="sec-contact" class="avoid-break rounded-2xl bg-forest text-cream p-5 border border-champagne/40 shadow-md space-y-4">
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-1.5 text-[10px] font-bold tracking-widest text-champagne uppercase">
+            <span class="w-1.5 h-1.5 rounded-full bg-champagne inline-block"></span>
+            DIRECT CONSULTING
+          </div>
+          <h2 class="text-base font-extrabold text-cream">김대원 팀장 바로 연결하기</h2>
+          <p class="text-[11px] font-semibold text-champagne/90">대나무숲 김대원 · 금융아카데미 D/W 컨설팅</p>
+          <p class="text-xs text-cream/80 leading-relaxed pt-0.5">
+            포트폴리오 조정이나 궁금한 점이 있으시면 언제든 편하게 연락해 주세요.
+          </p>
+        </div>
+
+        <!-- 모바일 터치 최적화 연결 버튼 2종 -->
+        <div class="grid grid-cols-1 gap-2.5">
+          <!-- 1) 전화 바로 걸기 버튼 -->
+          <a
+            href="tel:01066169646"
+            class="flex items-center justify-between bg-cream hover:bg-white active:scale-[0.98] text-forest px-4 py-3.5 rounded-xl shadow-sm border border-champagne/30 transition-all"
+            aria-label="김대원 팀장 전화 연결하기 010-6616-9646"
+          >
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-full bg-forest text-champagne flex items-center justify-center shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+              </span>
+              <div class="text-left">
+                <div class="text-xs font-extrabold text-forest">전화 연결하기</div>
+                <div class="text-sm font-bold text-bamboo tabular-nums">010-6616-9646</div>
+              </div>
+            </div>
+            <span class="no-print text-xs font-bold text-champagne">통화 →</span>
+          </a>
+
+          <!-- 2) 카카오톡 바로 연결 버튼 -->
+          <button
+            type="button"
+            id="btn-kakao-connect"
+            class="no-print w-full flex items-center justify-between bg-[#FEE500] hover:bg-[#F5DC00] active:scale-[0.98] text-[#191919] px-4 py-3.5 rounded-xl shadow-sm transition-all cursor-pointer"
+            aria-label="김대원 팀장 카카오톡 1:1 채팅 상담 연결"
+          >
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-full bg-[#191919] text-[#FEE500] flex items-center justify-center shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 3C6.477 3 2 6.463 2 10.736c0 2.753 1.842 5.167 4.614 6.535-.203.757-.735 2.742-.842 3.166-.131.522.192.515.404.374.166-.111 2.643-1.795 3.713-2.523.68.097 1.385.148 2.111.148 5.523 0 10-3.463 10-7.7C22 6.463 17.523 3 12 3z" />
+                </svg>
+              </span>
+              <div class="text-left">
+                <div class="text-xs font-extrabold text-[#191919]">카카오톡 바로 연결</div>
+                <div class="text-[11px] font-semibold text-[#191919]/75">1:1 채팅 상담</div>
+              </div>
+            </div>
+            <span class="text-xs font-extrabold text-[#191919]">채팅 →</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 푸터 -->
+      <footer class="pt-3 pb-2 border-t border-forest/15 text-center space-y-1">
+        <div class="text-xs font-extrabold text-forest">대나무숲 김대원 · 금융아카데미 D/W 컨설팅</div>
+        <div class="text-[11px] text-subink">담당: 김대원 팀장 &nbsp;|&nbsp; DEEP LISTENER - WEALTH MANAGER</div>
+      </footer>
+    </main>
+
+    <!-- 하단 고정 CTA 바 -->
+    <div class="no-print bottom-cta-bar fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-cream/95 backdrop-blur-md border-t border-forest/15 px-4 py-3 z-50 flex items-center gap-2.5 shadow-[0_-6px_20px_rgba(30,63,43,0.08)]">
+      <button
+        type="button"
+        onclick="window.print()"
+        class="flex-1 flex items-center justify-center gap-2 bg-forest hover:bg-[#163020] active:scale-[0.98] text-cream text-xs font-bold py-3 rounded-xl shadow-sm transition-all cursor-pointer"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-champagne" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+        </svg>
+        <span>PDF 인쇄 / 저장</span>
+      </button>
+      <a
+        href="#sec-summary"
+        class="px-4 py-3 bg-sage hover:bg-bamboo/15 active:scale-[0.98] text-forest text-xs font-bold rounded-xl border border-forest/15 transition-all"
+        aria-label="맨 위로 이동"
+      >
+        맨 위로 ↑
+      </a>
+    </div>
+
+  </div>
+
+  <!-- 토스트 안내 메시지 (카카오톡 링크 미설정 시 번호 복사 알림) -->
+  <div
+    id="contact-toast"
+    role="status"
+    aria-live="polite"
+    class="no-print fixed bottom-20 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[398px] bg-forest text-cream text-xs font-medium px-4 py-3 rounded-xl shadow-xl border border-champagne/50 z-50 opacity-0 pointer-events-none transition-all duration-300 text-center leading-relaxed"
+  ></div>
+
+  <!-- =========================================================
+       인터랙티브 스크립트: PIN 잠금 · 체크리스트 · 스크롤 스파이
+  ========================================================== -->
+  <script>
+    (function () {
+      // ---------------------------------------------------------
+      // 0. 카카오톡 1:1 오픈채팅 링크 설정 (실제 링크로 교체하여 사용)
+      // ---------------------------------------------------------
+      const KAKAO_CHAT_URL = "https://open.kakao.com/o/YOUR_KAKAO_LINK";
+
+      // ---------------------------------------------------------
+      // 1. PIN 잠금 화면 로직 (PIN: 1120, sessionStorage 유지)
+      // ---------------------------------------------------------
+      const CORRECT_PIN = '1120';
+      const SESSION_KEY = 'dw_sujin_v3_unlocked';
+
+      const lockScreen = document.getElementById('lock-screen');
+      const reportApp = document.getElementById('report-app');
+      const pinDotsContainer = document.getElementById('pin-dots');
+      const pinDots = pinDotsContainer.querySelectorAll('.pin-dot');
+      const pinError = document.getElementById('pin-error');
+      const keypadNums = document.querySelectorAll('.keypad-btn[data-num]');
+      const btnClear = document.getElementById('btn-clear');
+      const btnBackspace = document.getElementById('btn-backspace');
+      const btnRelock = document.getElementById('btn-relock');
+
+      let currentPin = '';
+      let isBusy = false;
+
+      function updateDots(isError = false) {
+        pinDots.forEach((dot, idx) => {
+          dot.classList.toggle('filled', idx < currentPin.length);
+          dot.classList.toggle('error', isError);
+        });
+      }
+
+      function showReportInstant() {
+        lockScreen.classList.add('hidden');
+        reportApp.classList.remove('hidden');
+      }
+
+      function unlockReport() {
+        isBusy = true;
+        try {
+          sessionStorage.setItem(SESSION_KEY, 'true');
+        } catch (e) {
+          // sessionStorage 제한 환경 예외 처리
+        }
+        lockScreen.classList.add('fade-out');
+        setTimeout(() => {
+          lockScreen.classList.add('hidden');
+          lockScreen.classList.remove('fade-out');
+          reportApp.classList.remove('hidden');
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          isBusy = false;
+        }, 420);
+      }
+
+      function lockReport() {
+        try {
+          sessionStorage.removeItem(SESSION_KEY);
+        } catch (e) {}
+        currentPin = '';
+        updateDots(false);
+        pinError.classList.add('opacity-0');
+        reportApp.classList.add('hidden');
+        lockScreen.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      function handlePinComplete() {
+        if (currentPin === CORRECT_PIN) {
+          pinError.classList.add('opacity-0');
+          unlockReport();
+        } else {
+          isBusy = true;
+          updateDots(true);
+          pinError.classList.remove('opacity-0');
+          pinDotsContainer.classList.add('animate-shake');
+          setTimeout(() => {
+            pinDotsContainer.classList.remove('animate-shake');
+            currentPin = '';
+            updateDots(false);
+            isBusy = false;
+          }, 550);
+        }
+      }
+
+      function appendDigit(digit) {
+        if (isBusy || currentPin.length >= 4) return;
+        pinError.classList.add('opacity-0');
+        currentPin += digit;
+        updateDots(false);
+        if (currentPin.length === 4) {
+          setTimeout(handlePinComplete, 120);
+        }
+      }
+
+      // 세션 유지 확인
+      let isUnlocked = false;
+      try {
+        isUnlocked = sessionStorage.getItem(SESSION_KEY) === 'true';
+      } catch (e) {
+        isUnlocked = false;
+      }
+      if (isUnlocked) {
+        showReportInstant();
+      }
+
+      // 키패드 터치/클릭 이벤트
+      keypadNums.forEach((btn) => {
+        btn.addEventListener('click', () => appendDigit(btn.dataset.num));
+      });
+
+      btnClear.addEventListener('click', () => {
+        if (isBusy) return;
+        currentPin = '';
+        pinError.classList.add('opacity-0');
+        updateDots(false);
+      });
+
+      btnBackspace.addEventListener('click', () => {
+        if (isBusy || currentPin.length === 0) return;
+        currentPin = currentPin.slice(0, -1);
+        pinError.classList.add('opacity-0');
+        updateDots(false);
+      });
+
+      btnRelock.addEventListener('click', lockReport);
+
+      // 키보드 숫자 입력 지원 (잠금 화면 표시 중일 때만)
+      document.addEventListener('keydown', (e) => {
+        if (lockScreen.classList.contains('hidden')) return;
+        if (e.key >= '0' && e.key <= '9') {
+          appendDigit(e.key);
+        } else if (e.key === 'Backspace') {
+          if (!isBusy && currentPin.length > 0) {
+            currentPin = currentPin.slice(0, -1);
+            pinError.classList.add('opacity-0');
+            updateDots(false);
+          }
+        } else if (e.key === 'Escape') {
+          if (!isBusy) {
+            currentPin = '';
+            pinError.classList.add('opacity-0');
+            updateDots(false);
+          }
+        }
+      });
+
+      // ---------------------------------------------------------
+      // 2. 인터랙티브 체크리스트 (localStorage: dw_sujin_v3_locked_checks)
+      // ---------------------------------------------------------
+      const STORAGE_KEY = 'dw_sujin_v3_locked_checks';
+      const items = document.querySelectorAll('.check-item');
+      const progressBar = document.getElementById('progress-bar');
+      const progressBadge = document.getElementById('progress-badge');
+
+      let savedState = {};
+      try {
+        savedState = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      } catch (e) {
+        savedState = {};
+      }
+
+      function updateChecklistUI() {
+        let completedCount = 0;
+        items.forEach((btn) => {
+          const id = btn.dataset.id;
+          const isChecked = Boolean(savedState[id]);
+          const box = btn.querySelector('.check-box');
+          if (isChecked) {
+            btn.classList.add('completed');
+            box.textContent = '✓';
+            completedCount += 1;
+          } else {
+            btn.classList.remove('completed');
+            box.textContent = '';
+          }
+        });
+
+        const total = items.length;
+        const percent = Math.round((completedCount / total) * 100);
+        progressBar.style.width = percent + '%';
+        progressBadge.textContent = `${completedCount} / ${total} 완료 (${percent}%)`;
+      }
+
+      items.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.id;
+          savedState[id] = !savedState[id];
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(savedState));
+          } catch (e) {}
+          updateChecklistUI();
+        });
+      });
+
+      updateChecklistUI();
+
+      // ---------------------------------------------------------
+      // 3. 상단 5개 퀵 네비게이션 스크롤 스파이
+      // ---------------------------------------------------------
+      const navTabs = document.querySelectorAll('.nav-tab');
+      const sections = document.querySelectorAll('.scroll-section');
+
+      function setActiveTab(targetId) {
+        navTabs.forEach((tab) => {
+          tab.classList.toggle('active', tab.dataset.target === targetId);
+        });
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setActiveTab(entry.target.id);
+            }
+          });
+        },
+        {
+          rootMargin: '-18% 0px -68% 0px',
+          threshold: 0.05,
+        }
+      );
+
+      sections.forEach((sec) => observer.observe(sec));
+
+      navTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          setActiveTab(tab.dataset.target);
+        });
+      });
+
+      // ---------------------------------------------------------
+      // 4. 카카오톡 바로 연결 및 번호 복사 토스트 안내
+      // ---------------------------------------------------------
+      const btnKakaoConnect = document.getElementById('btn-kakao-connect');
+      const contactToast = document.getElementById('contact-toast');
+      let toastTimer = null;
+
+      function showToast(message) {
+        if (!contactToast) return;
+        contactToast.textContent = message;
+        contactToast.classList.remove('opacity-0', 'pointer-events-none');
+        contactToast.classList.add('opacity-100');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          contactToast.classList.remove('opacity-100');
+          contactToast.classList.add('opacity-0', 'pointer-events-none');
+        }, 3800);
+      }
+
+      function copyPhoneNumber(text) {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+        } catch (e) {}
+        document.body.removeChild(tempInput);
+      }
+
+      if (btnKakaoConnect) {
+        btnKakaoConnect.addEventListener('click', () => {
+          if (KAKAO_CHAT_URL && !KAKAO_CHAT_URL.includes('YOUR_KAKAO_LINK')) {
+            window.open(KAKAO_CHAT_URL, '_blank', 'noopener,noreferrer');
+          } else {
+            copyPhoneNumber('010-6616-9646');
+            showToast('전화번호(010-6616-9646)가 복사되었습니다. 카카오톡에서 번호로 친구 추가 후 바로 대화하실 수 있습니다.');
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
